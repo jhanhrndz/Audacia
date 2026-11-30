@@ -1,0 +1,56 @@
+# Python bytecode y caché
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Entornos virtuales en cualquier nivel del monorepo
+.venv/
+venv/
+ENV/
+env/
+**/.venv/
+**/venv/
+.env
+
+# Archivos de captura y datos en tiempo de ejecución
+capturas/
+*.jpg
+*.jpeg
+*.png
+!docs/**
+!rl_simulation/docs/**
+!voice_system/docs/**
+*.mkv
+*.mp4
+*.avi
+*.wav
+*.mp3
+
+# Archivos de respaldo y temporales
+*.bak
+*.swp
+*.swo
+*~
+*.log
+*.tmp
+MUJOCO_LOG.TXT
+*.iso
+*.tar
+*.zip
+*.rar
+
+# IDEs y editores
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+.DS_Store
+Thumbs.db
+
+# Modelos pesados temporales y checkpoints de entrenamiento
+*.pt
+*.bin
+*.safetensors
+rl_simulation/logs/checkpoints/
+rl_simulation/logs/tensorboard/
