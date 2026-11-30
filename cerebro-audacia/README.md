@@ -115,18 +115,25 @@ cerebro-audacia/
 
 ## Requirements / Dependencias
 
-Todos los archivos de dependencias Python están incluidos en el repositorio:
+El proyecto incluye todos los archivos `requirements*.txt` para instalación automática (mediante los lanzadores `.cmd`) o manual con `pip`:
 
-- **Núcleo / Hacu Visitante:** [`requirements.txt`](requirements.txt)
-- **Voz opcional (Hacu Visitante):** [`requirements-voz.txt`](requirements-voz.txt)
-- **Hacu Inventario (Django + Web + Reportes):** [`sistema_inventario/requirements-django.txt`](sistema_inventario/requirements-django.txt)
-- **Voz STT/TTS local (Hacu Inventario):** [`sistema_inventario/requirements-haku-voz.txt`](sistema_inventario/requirements-haku-voz.txt)
+- **Hacu Inventario (Django + ASGI HTTPS):** [`sistema_inventario/requirements-django.txt`](sistema_inventario/requirements-django.txt)
+- **Hacu Inventario — Voz (STT faster-whisper + TTS Piper):** [`sistema_inventario/requirements-haku-voz.txt`](sistema_inventario/requirements-haku-voz.txt)
+- **Hacu Visitante (núcleo RAG):** [`requirements.txt`](requirements.txt)
+- **Hacu Visitante — Voz opcional:** [`requirements-voz.txt`](requirements-voz.txt)
+- **Hacu Visitante — Interfaz gráfica opcional (PySide6):** [`requirements-ui.txt`](requirements-ui.txt)
 
-Instalación manual opcional (si no se usan los `.cmd` automáticos):
+Instalación manual de referencia (dentro de un entorno virtual Python 3.10–3.12):
 
 ```powershell
-python -m venv .venv
-.\.venv\Scripts\pip install -r requirements.txt -r sistema_inventario\requirements-django.txt -r sistema_inventario\requirements-haku-voz.txt
+# Hacu Inventario (Web + Voz)
+pip install -r sistema_inventario/requirements-django.txt
+pip install -r sistema_inventario/requirements-haku-voz.txt
+
+# Hacu Visitante (RAG + Voz + UI opcionales)
+pip install -r requirements.txt
+pip install -r requirements-voz.txt
+pip install -r requirements-ui.txt
 ```
 
 ---

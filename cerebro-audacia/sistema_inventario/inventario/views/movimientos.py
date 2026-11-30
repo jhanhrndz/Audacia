@@ -431,18 +431,13 @@ class MovimientoListaView(LoginRequiredMixin, ListView):
         conteo_form = ConteoFisicoForm(usuario=user)
 
         choices_prod = [("", "---------")] + [(p.id, str(p)) for p in prods_compartidos]
-        choices_prod_prestables = [("", "---------")] + [
-            (p.id, str(p)) for p in prods_compartidos if getattr(p, "es_prestable", False)
-        ]
         choices_alm = [("", "---------")] + [(a.id, str(a)) for a in alms_compartidos]
         choices_ub = [("", "---------")] + [(u.id, str(u)) for u in ubs_compartidas]
         choices_cat = [("", "---------")] + [(c.id, str(c)) for c in cats_compartidas]
 
         for form in [entrada_form, salida_form, prestamo_form, traslado_form, conteo_form]:
             if "producto" in form.fields:
-                form.fields["producto"].widget.choices = (
-                    choices_prod_prestables if form is prestamo_form else choices_prod
-                )
+                form.fields["producto"].widget.choices = choices_prod
             if "almacen" in form.fields:
                 form.fields["almacen"].widget.choices = choices_alm
             if "ubicacion" in form.fields:

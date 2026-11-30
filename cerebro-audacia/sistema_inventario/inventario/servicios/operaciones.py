@@ -383,12 +383,6 @@ def registrar_prestamo(
     _validar_acceso_almacen(usuario, almacen)
     _validar_permiso_operativo(usuario, "movimientos.prestamo")
 
-    if not getattr(producto, "es_prestable", False):
-        raise ValidationError(
-            f"El producto '{producto.nombre}' ({producto.codigo_interno}) es un consumible y no está habilitado para préstamos. "
-            "Regístralo como dotación/salida o habilita '¿Es prestable / retornable?' en su ficha."
-        )
-
     if via_haku:
         if not huella_payload or not isinstance(huella_payload, str) or len(huella_payload.strip()) != 64 or not all(c in "0123456789abcdefABCDEF" for c in huella_payload.strip()):
             raise ValidationError("Se requiere una huella de payload hexadecimal de 64 caracteres para operaciones vía Haku.")

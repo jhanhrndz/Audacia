@@ -646,7 +646,7 @@ class PrestamoForm(forms.Form):
     """Formulario para entrega de artículos en préstamo."""
 
     producto = forms.ModelChoiceField(
-        queryset=Producto.objects.filter(archivado=False, activo=True, es_prestable=True),
+        queryset=Producto.objects.filter(archivado=False, activo=True),
         widget=forms.Select(attrs={"class": "form-control"}),
         label="Producto",
     )
@@ -688,7 +688,7 @@ class PrestamoForm(forms.Form):
                 self.fields["almacen"].widget = forms.HiddenInput()
                 self.fields["almacen"].required = False
             self.fields["producto"].queryset = Producto.objects.filter(
-                archivado=False, activo=True, es_prestable=True
+                archivado=False, activo=True
             ).filter(
                 Q(categoria__almacen_principal__in=user_alms)
                 | Q(existencias__almacen__in=user_alms)
@@ -705,11 +705,6 @@ class PrestamoForm(forms.Form):
         user_alms = self.usuario.get_almacenes_asignados() if is_normal else None
 
         if producto:
-            if not getattr(producto, "es_prestable", False):
-                self.add_error(
-                    "producto",
-                    f"El producto '{producto.nombre}' es un consumible y no puede prestarse. Regístralo como dotación o habilita '¿Es prestable / retornable?' en su ficha.",
-                )
             alm_cat = producto.categoria.almacen_principal
             if almacen and almacen.id != alm_cat.id:
                 self.add_error("almacen", f"El producto '{producto.nombre}' solo pertenece al almacén '{alm_cat.nombre}'. No puede operarse en '{almacen.nombre}'.")
